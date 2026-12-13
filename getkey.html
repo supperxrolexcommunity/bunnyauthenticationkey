@@ -19,19 +19,6 @@
       padding: 18px 14px;
     }
 
-    .dashboard-wrap {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: filter 0.25s ease;
-    }
-
-    .dashboard-wrap.blurred {
-      filter: blur(6px);
-      pointer-events: none;
-    }
-
     .key-card {
       width: 100%; max-width: 400px;
       background: rgba(10, 28, 52, 0.72);
@@ -82,7 +69,7 @@
 
     .key-value {
       font-family: 'Orbitron', sans-serif;
-      font-size: 15px; font-weight: 700; letter-spacing: 1.4px;
+      font-size: 14px; font-weight: 700; letter-spacing: 1px;
       color: #34d399; word-break: break-all;
     }
 
@@ -94,12 +81,11 @@
       cursor: pointer; margin-bottom: 10px;
     }
 
-    .btn-restart {
+    .btn-back {
       display: inline-block; width: 100%; padding: 11px;
       border-radius: 12px; text-decoration: none;
       border: 1px solid rgba(147, 197, 253, 0.25);
-      color: #cbd5e1; font-family: 'Orbitron', sans-serif;
-      font-size: 11.5px; font-weight: 700; letter-spacing: 1.4px;
+      color: #cbd5e1; font-size: 12px;
     }
 
     .status-text {
@@ -117,98 +103,41 @@
       line-height: 1.5;
       margin-bottom: 14px;
     }
-
-    .enter-overlay {
-      position: fixed; inset: 0; z-index: 20;
-      background: rgba(7, 22, 42, 0.32);
-      backdrop-filter: blur(2.5px); -webkit-backdrop-filter: blur(2.5px);
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      gap: 10px;
-      cursor: pointer;
-    }
-
-    .play-ring {
-      width: 64px; height: 64px; border-radius: 50%;
-      border: 1.5px solid rgba(125, 211, 252, 0.72);
-      background: rgba(10, 28, 52, 0.35);
-      display: flex; align-items: center; justify-content: center;
-      color: #e0f2fe; font-size: 20px;
-    }
-
-    .enter-title {
-      font-family: 'Cinzel', serif;
-      font-size: 24px; font-weight: 600; letter-spacing: 1px;
-      color: #f8fafc;
-    }
-
-    .enter-sound {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 10.5px; letter-spacing: 2.5px;
-      color: #e2e8f0;
-      text-transform: uppercase;
-    }
   </style>
 </head>
 <body>
-  <audio id="getkeyAudio" loop preload="auto">
-    <source src="song.mp4" type="audio/mp4" />
-  </audio>
-
-  <div class="enter-overlay" id="enterOverlay" onclick="enterGetkey()">
-    <div class="play-ring">▷</div>
-    <div class="enter-title">Click to Enter</div>
-    <div class="enter-sound">SOUND ON</div>
-  </div>
-
-  <div class="dashboard-wrap blurred" id="dashboardWrap">
-    <div class="key-card">
-      <div class="logo-wrap">
-        <img src="logo.jpg" alt="BUNNY" onerror="this.style.display='none';" />
-      </div>
-      <div class="brand-title">BUNNY KEY</div>
-      <div class="brand-sub" id="dashStatus">KEY ACCESS DASHBOARD</div>
-
-      <div id="unlockedSection" style="display:none;">
-        <div class="key-box">
-          <div class="key-label">YOUR ACCESS KEY</div>
-          <div class="key-value" id="finalKeyText">BUNNY-MODS</div>
-        </div>
-
-        <button class="btn-copy" type="button" id="copyBtn" onclick="copyKey()">COPY KEY</button>
-        <div class="status-text" id="copyStatus"></div>
-      </div>
-
-      <div id="lockedSection" style="display:none;">
-        <div class="locked-note">
-          Verification complete nahi hua hai. Pehle main page se verification step complete karo.
-        </div>
-      </div>
-
-      <a class="btn-restart" href="index.html">RESTART</a>
+  <div class="key-card">
+    <div class="logo-wrap">
+      <img src="logo.jpg" alt="BUNNY" onerror="this.style.display='none';" />
     </div>
+    <div class="brand-title">BUNNY KEY</div>
+    <div class="brand-sub" id="dashStatus">KEY ACCESS DASHBOARD</div>
+
+    <div id="unlockedSection" style="display:none;">
+      <div class="key-box">
+        <div class="key-label">YOUR ACCESS KEY</div>
+        <div class="key-value" id="finalKeyText">12345678</div>
+      </div>
+
+      <button class="btn-copy" type="button" id="copyBtn" onclick="copyKey()">COPY KEY</button>
+      <div class="status-text" id="copyStatus"></div>
+    </div>
+
+    <div id="lockedSection" style="display:none;">
+      <div class="locked-note">
+        Verification complete nahi hua hai. Pehle main page se verification step complete karo.
+      </div>
+    </div>
+
+    <a class="btn-back" href="index.html">Back to Home</a>
   </div>
 
   <script>
-    const ACTIVE_KEY = "BUNNY-MODS";
-
-    function enterGetkey() {
-      const overlay = document.getElementById("enterOverlay");
-      const wrap = document.getElementById("dashboardWrap");
-      if (overlay) overlay.style.display = "none";
-      if (wrap) wrap.classList.remove("blurred");
-
-      const audio = document.getElementById("getkeyAudio");
-      if (audio) {
-        audio.play().catch(() => {});
-      }
-    }
+    const ACTIVE_KEY = "12345678";
 
     window.addEventListener("DOMContentLoaded", () => {
       const params = new URLSearchParams(window.location.search);
-      const isVerified =
-        (params.get("verified") === "true" && params.get("step") === "bunny2026ok") ||
-        (sessionStorage.getItem("bunny_verified") === "1");
+      const isVerified = params.get("verified") === "true" && params.get("step") === "bunny2026ok";
 
       if (isVerified) {
         try {
