@@ -139,9 +139,24 @@
       border-radius: 13px;
       padding: 12px 10px;
       margin-bottom: 11px;
+      min-height: 46px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
       font-family: 'Orbitron', sans-serif;
-      font-size: 15px; font-weight: 700; letter-spacing: 1.5px;
+      font-size: 14px; font-weight: 700; letter-spacing: 1.4px;
       color: #34d399; word-break: break-all;
+    }
+
+    .mini-loader {
+      width: 16px; height: 16px;
+      border: 2px solid rgba(52, 211, 153, 0.25);
+      border-top-color: #34d399;
+      border-radius: 50%;
+      animation: spin3s 0.8s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin3s {
+      to { transform: rotate(360deg); }
     }
 
     .btn-copy {
@@ -151,6 +166,11 @@
       font-size: 12.5px; font-weight: 700; letter-spacing: 1.5px;
       cursor: pointer;
       box-shadow: 0 10px 24px rgba(16, 185, 129, 0.32);
+    }
+
+    .btn-copy:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
 
     .info-panel {
@@ -200,15 +220,6 @@
       margin-bottom: 14px;
     }
 
-    .btn-restart {
-      display: block; width: 100%; padding: 11px;
-      border-radius: 12px; text-decoration: none; text-align: center;
-      border: 1px solid rgba(147, 197, 253, 0.24);
-      color: #cbd5e1; font-family: 'Orbitron', sans-serif;
-      font-size: 11px; font-weight: 700; letter-spacing: 1.2px;
-      margin-bottom: 10px;
-    }
-
     .enter-overlay {
       position: fixed; inset: 0; z-index: 20;
       background: rgba(7, 22, 42, 0.32);
@@ -239,18 +250,6 @@
       color: #e2e8f0;
       text-transform: uppercase;
     }
-
-    .toast-msg {
-      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
-      z-index: 40;
-      background: rgba(15, 23, 42, 0.94);
-      border: 1px solid rgba(52, 211, 153, 0.5);
-      color: #f8fafc; padding: 8px 16px; border-radius: 999px;
-      font-size: 12px; font-weight: 600;
-      opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
-    }
-
-    .toast-msg.show { opacity: 1; }
   </style>
 </head>
 <body>
@@ -300,8 +299,11 @@
       <div id="unlockedSection" style="display:none;">
         <div class="key-panel">
           <div class="key-panel-title">ACTIVE ACCESS KEY</div>
-          <div class="key-display" id="finalKeyText">12345678</div>
-          <button class="btn-copy" type="button" id="copyBtn" onclick="copyKey()">COPY KEY</button>
+          <div class="key-display" id="finalKeyText">
+            <span class="mini-loader"></span>
+            <span>LOADING KEY...</span>
+          </div>
+          <button class="btn-copy" type="button" id="copyBtn" onclick="copyKey()" disabled>COPY KEY</button>
         </div>
 
         <div class="info-panel">
@@ -328,26 +330,14 @@
         </div>
       </div>
 
-      <a class="btn-restart" href="index.html">RESTART</a>
-
       <div class="footer-brand">
         <span>⬡ Protected by <strong style="color:#e2e8f0;">SUPER X BUNNY</strong></span>
       </div>
     </div>
   </div>
 
-  <div class="toast-msg" id="toastMsg">Copied</div>
-
   <script>
-    const ACTIVE_KEY = "12345678";
-
-    function showToast(msg) {
-      const el = document.getElementById("toastMsg");
-      if (!el) return;
-      el.innerText = msg;
-      el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 1600);
-    }
+    const ACTIVE_KEY = "BUNNY-MODS";
 
     function enterGetkey() {
       const overlay = document.getElementById("enterOverlay");
@@ -374,8 +364,15 @@
         try {
           localStorage.setItem("bunny_access_key", ACTIVE_KEY);
         } catch (e) {}
-        document.getElementById("finalKeyText").innerText = ACTIVE_KEY;
+
         document.getElementById("unlockedSection").style.display = "block";
+
+        setTimeout(() => {
+          const keyEl = document.getElementById("finalKeyText");
+          const copyBtn = document.getElementById("copyBtn");
+          if (keyEl) keyEl.innerText = ACTIVE_KEY;
+          if (copyBtn) copyBtn.disabled = false;
+        }, 3000);
       } else {
         document.getElementById("lockedSection").style.display = "block";
         document.getElementById("verifiedBadge").innerText = "LOCKED";
@@ -384,18 +381,17 @@
     });
 
     function copyKey() {
-      const keyVal = document.getElementById("finalKeyText").innerText.trim();
-      const btn = document.getElementById("copyBtn");
+      const copyBtn = document.getElementById("copyBtn");
+      if (!copyBtn || copyBtn.disabled) return;
 
       const done = () => {
-        if (btn) btn.innerText = "COPIED ✓";
-        showToast("Copied");
+        copyBtn.innerText = "COPIED ✓";
       };
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(keyVal).then(done).catch(() => fallbackCopy(keyVal, done));
+        navigator.clipboard.writeText(ACTIVE_KEY).then(done).catch(() => fallbackCopy(ACTIVE_KEY, done));
       } else {
-        fallbackCopy(keyVal, done);
+        fallbackCopy(ACTIVE_KEY, done);
       }
     }
 
@@ -407,9 +403,7 @@
       try {
         document.execCommand("copy");
         onDone();
-      } catch (e) {
-        showToast("Manually copy kar lo");
-      }
+      } catch (e) {}
       document.body.removeChild(temp);
     }
   </script>
