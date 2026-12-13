@@ -19,13 +19,13 @@
     html, body {
       width: 100%; min-height: 100%;
       overflow-x: hidden; overflow-y: auto;
-      background: radial-gradient(circle at top, #144470 0%, #09223c 55%, #04101d 100%);
+      background: radial-gradient(circle at top, #123b63 0%, #09213a 55%, #051221 100%);
       color: #f8fafc;
     }
 
     #bgVideo {
       position: fixed; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; z-index: 0; pointer-events: none; opacity: 0.35;
+      object-fit: cover; z-index: 0; pointer-events: none; opacity: 0.36;
     }
 
     #rainCanvas {
@@ -38,44 +38,44 @@
       width: 100%; min-height: 100vh;
       display: flex; flex-direction: column;
       align-items: center; justify-content: center;
-      padding: 18px 14px 26px;
+      padding: 16px 14px 24px;
       gap: 12px;
     }
 
     .views-pill {
       display: inline-flex; align-items: center; gap: 7px;
-      background: rgba(8, 25, 48, 0.78);
-      border: 1px solid rgba(56, 189, 248, 0.28);
+      background: rgba(8, 24, 45, 0.72);
+      border: 1px solid rgba(147, 197, 253, 0.22);
       border-radius: 50px;
-      padding: 6px 15px;
+      padding: 6px 14px;
       font-family: 'Orbitron', sans-serif;
       font-size: 11px; font-weight: 700; letter-spacing: 1px;
       color: #e2e8f0;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
     }
 
     .views-eye {
-      color: #34d399; font-size: 13px; line-height: 1;
+      color: #38bdf8; font-size: 13px; line-height: 1;
       display: inline-flex; align-items: center; justify-content: center;
     }
 
     .auth-card {
-      width: 100%; max-width: 392px;
-      background: rgba(10, 29, 55, 0.64);
-      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(52, 211, 153, 0.26);
+      width: 100%; max-width: 390px;
+      background: rgba(10, 28, 52, 0.58);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(147, 197, 253, 0.24);
       border-radius: 26px;
       padding: 24px 18px 18px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 28px rgba(16, 185, 129, 0.08);
+      box-shadow: 0 24px 58px rgba(0, 0, 0, 0.5);
       text-align: center;
     }
 
     .logo-wrap {
-      width: 84px; height: 84px; margin: 0 auto 14px;
+      width: 82px; height: 82px; margin: 0 auto 14px;
       border-radius: 50%; padding: 3px;
-      background: linear-gradient(135deg, #fde68a, #34d399, #c8962e);
+      background: linear-gradient(135deg, #fce38a, #c8962e, #fce38a);
       overflow: hidden;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 18px rgba(52, 211, 153, 0.22);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
     }
 
     .logo-wrap img {
@@ -85,13 +85,13 @@
     }
 
     .brand-name {
-      font-family: 'Cinzel', serif; font-size: 24px; font-weight: 700;
-      letter-spacing: 3.2px; color: #ffffff;
+      font-family: 'Cinzel', serif; font-size: 23px; font-weight: 700;
+      letter-spacing: 3px; color: #ffffff;
     }
 
     .brand-sub {
       font-family: 'Cinzel', serif; font-size: 12px; font-weight: 600;
-      letter-spacing: 2.6px; color: #34d399;
+      letter-spacing: 2.6px; color: #e2e8f0;
       text-transform: uppercase; margin-top: 4px;
     }
 
@@ -102,24 +102,24 @@
 
     .badges-wrap {
       display: flex; flex-wrap: wrap; justify-content: center;
-      gap: 7px; margin-bottom: 16px;
+      gap: 8px; margin-bottom: 16px;
     }
 
     .sec-badge {
-      background: rgba(7, 23, 43, 0.75);
-      border: 1px solid rgba(147, 197, 253, 0.18);
+      background: rgba(7, 22, 40, 0.68);
+      border: 1px solid rgba(147, 197, 253, 0.16);
       border-radius: 10px;
-      padding: 6px 10px;
+      padding: 7px 11px;
       font-family: 'Orbitron', sans-serif;
-      font-size: 9px; font-weight: 700; letter-spacing: 0.9px;
+      font-size: 9.5px; font-weight: 700; letter-spacing: 0.9px;
       color: #cbd5e1;
     }
 
     .music-bar {
       display: flex; align-items: center; justify-content: space-between;
       gap: 10px;
-      background: rgba(7, 23, 43, 0.76);
-      border: 1px solid rgba(147, 197, 253, 0.18);
+      background: rgba(7, 22, 40, 0.72);
+      border: 1px solid rgba(147, 197, 253, 0.16);
       border-radius: 16px;
       padding: 11px 13px;
       margin-bottom: 14px;
@@ -135,7 +135,7 @@
     }
 
     .music-sub {
-      font-size: 9.5px; letter-spacing: 1.2px; color: #34d399;
+      font-size: 9.5px; letter-spacing: 1.2px; color: #94a3b8;
       text-transform: uppercase; margin-top: 2px;
     }
 
@@ -148,7 +148,7 @@
     }
 
     .eq-bars span {
-      width: 3px; border-radius: 3px; background: #34d399;
+      width: 3px; border-radius: 3px; background: #38bdf8;
       transition: height 0.2s ease;
     }
 
@@ -156,36 +156,29 @@
     .eq-bars span:nth-child(2) { height: 14px; }
     .eq-bars span:nth-child(3) { height: 10px; }
 
-    .eq-bars.paused span { height: 4px; opacity: 0.45; }
+    .eq-bars.paused span { height: 4px; opacity: 0.5; }
 
     .music-btn {
       width: 32px; height: 32px; border-radius: 50%;
-      background: rgba(15, 38, 68, 0.9);
-      border: 1px solid rgba(52, 211, 153, 0.35);
+      background: rgba(15, 38, 68, 0.85);
+      border: 1px solid rgba(147, 197, 253, 0.25);
       color: #f8fafc; font-size: 11px;
       display: flex; align-items: center; justify-content: center;
       cursor: pointer;
     }
 
     .claim-box {
-      background: rgba(7, 23, 43, 0.72);
-      border: 1px solid rgba(52, 211, 153, 0.22);
+      background: rgba(7, 22, 40, 0.65);
+      border: 1px solid rgba(147, 197, 253, 0.15);
       border-radius: 18px;
-      padding: 13px;
+      padding: 12px;
     }
 
     .btn-claim {
       width: 100%; padding: 14px; border: none; border-radius: 13px;
       background: linear-gradient(135deg, #10b981, #059669); color: #ffffff;
       font-family: 'Orbitron', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 1.5px;
-      cursor: pointer;
-      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.38);
-      transition: transform 0.14s ease, box-shadow 0.14s ease;
-    }
-
-    .btn-claim:active {
-      transform: scale(0.98);
-      box-shadow: 0 5px 14px rgba(16, 185, 129, 0.28);
+      cursor: pointer; box-shadow: 0 10px 24px rgba(16, 185, 129, 0.35);
     }
 
     .claim-hint {
@@ -200,8 +193,8 @@
     }
 
     .grant-msg-box {
-      background: rgba(6, 54, 44, 0.42);
-      border: 1px solid rgba(52, 211, 153, 0.42);
+      background: rgba(6, 54, 44, 0.38);
+      border: 1px solid rgba(52, 211, 153, 0.38);
       border-radius: 14px;
       padding: 11px 13px;
       display: flex;
@@ -215,12 +208,12 @@
     }
 
     .clearance-card {
-      background: rgba(6, 54, 44, 0.52);
-      border: 1px solid rgba(52, 211, 153, 0.6);
+      background: rgba(6, 54, 44, 0.48);
+      border: 1px solid rgba(52, 211, 153, 0.55);
       border-radius: 16px;
       padding: 14px 12px;
       text-align: center;
-      box-shadow: 0 0 26px rgba(16, 185, 129, 0.22);
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.18);
     }
 
     .clearance-title {
@@ -266,8 +259,8 @@
 
     .enter-overlay {
       position: fixed; inset: 0; z-index: 20;
-      background: rgba(7, 22, 42, 0.32);
-      backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+      background: rgba(7, 22, 42, 0.28);
+      backdrop-filter: blur(2.5px); -webkit-backdrop-filter: blur(2.5px);
       display: flex; flex-direction: column;
       align-items: center; justify-content: center;
       gap: 10px;
@@ -275,27 +268,27 @@
     }
 
     .play-ring {
-      width: 66px; height: 66px; border-radius: 50%;
-      border: 1.5px solid rgba(52, 211, 153, 0.8);
-      background: rgba(10, 28, 52, 0.45);
+      width: 64px; height: 64px; border-radius: 50%;
+      border: 1.5px solid rgba(125, 211, 252, 0.72);
+      background: rgba(10, 28, 52, 0.35);
       display: flex; align-items: center; justify-content: center;
-      color: #a7f3d0; font-size: 20px;
-      box-shadow: 0 0 26px rgba(52, 211, 153, 0.28);
+      color: #e0f2fe; font-size: 20px;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.22);
     }
 
     .enter-title {
       font-family: 'Cinzel', serif;
       font-size: 24px; font-weight: 600; letter-spacing: 1px;
       color: #f8fafc;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
     }
 
     .enter-sound {
       font-family: 'Orbitron', sans-serif;
       font-size: 10.5px; letter-spacing: 2.5px;
-      color: #34d399;
+      color: #e2e8f0;
       text-transform: uppercase;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
     }
   </style>
 </head>
@@ -364,14 +357,14 @@
         <div class="clearance-wrap" id="clearanceArea">
           <div class="grant-msg-box">
             <span>&gt;</span>
-            <span>Access granted! Opening key dashboard...</span>
+            <span>Access granted! Unlocking key link...</span>
           </div>
           <div class="clearance-card">
             <div class="clearance-title">
               <span class="clearance-check">✓</span>
               <span>CLEARANCE GRANTED</span>
             </div>
-            <div class="clearance-sub">Redirecting to key page...</div>
+            <div class="clearance-sub">Redirecting to destination...</div>
           </div>
         </div>
       </div>
@@ -379,15 +372,15 @@
       <div class="bottom-bar">
         <span class="shield-label">
           <span>⬡</span>
-          <span>Protected by <strong style="color:#34d399;">SUPER X BUNNY</strong></span>
+          <span>Protected by <strong style="color:#e2e8f0;">SUPER X BUNNY</strong></span>
         </span>
       </div>
     </div>
   </div>
 
   <script>
-    const NEXT_PAGE_URL = "getkey.html?verified=true&step=bunny2026ok";
-    const ACCESS_KEY = "BUNNY-MODS";
+    const VPLINK_URL = "https://vplink.in/ZF4n";
+    const ACCESS_KEY = "12345678";
     let claimTriggered = false;
 
     function updateMusicUI(isPlaying) {
@@ -435,7 +428,6 @@
 
       try {
         localStorage.setItem("bunny_access_key", ACCESS_KEY);
-        sessionStorage.setItem("bunny_verified", "1");
       } catch (e) {}
 
       const a = document.getElementById("bgAudio");
@@ -447,7 +439,7 @@
       document.getElementById("clearanceArea").style.display = "flex";
 
       setTimeout(() => {
-        window.location.replace(NEXT_PAGE_URL);
+        window.location.href = VPLINK_URL;
       }, 650);
     }
 
