@@ -364,14 +364,14 @@
         <div class="clearance-wrap" id="clearanceArea">
           <div class="grant-msg-box">
             <span>&gt;</span>
-            <span>Access granted! Unlocking key link...</span>
+            <span>Access granted! Opening key dashboard...</span>
           </div>
           <div class="clearance-card">
             <div class="clearance-title">
               <span class="clearance-check">✓</span>
               <span>CLEARANCE GRANTED</span>
             </div>
-            <div class="clearance-sub">Redirecting to destination...</div>
+            <div class="clearance-sub">Redirecting to key page...</div>
           </div>
         </div>
       </div>
@@ -386,7 +386,7 @@
   </div>
 
   <script>
-    const VPLINK_URL = "https://vplink.in/ZF4n";
+    const NEXT_PAGE_URL = "getkey.html?verified=true&step=bunny2026ok";
     const ACCESS_KEY = "BUNNY-MODS";
     let claimTriggered = false;
 
@@ -435,6 +435,7 @@
 
       try {
         localStorage.setItem("bunny_access_key", ACCESS_KEY);
+        sessionStorage.setItem("bunny_verified", "1");
       } catch (e) {}
 
       const a = document.getElementById("bgAudio");
@@ -446,7 +447,7 @@
       document.getElementById("clearanceArea").style.display = "flex";
 
       setTimeout(() => {
-        window.location.href = VPLINK_URL;
+        window.location.replace(NEXT_PAGE_URL);
       }, 650);
     }
 
@@ -508,5 +509,4 @@
     });
   </script>
 </body>
-          </html>
-          
+</html>
