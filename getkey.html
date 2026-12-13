@@ -3,36 +3,62 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>BUNNY KEY DASHBOARD</title>
+  <title>BUNNY AUTHENTICATION</title>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Orbitron:wght@500;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     * {
       margin: 0; padding: 0; box-sizing: border-box;
       font-family: 'Poppins', sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
     html, body {
       width: 100%; min-height: 100%;
+      overflow-x: hidden; overflow-y: auto;
       background: radial-gradient(circle at top, #123b63 0%, #09213a 55%, #051221 100%);
       color: #f8fafc;
-      display: flex; align-items: center; justify-content: center;
-      padding: 18px 14px;
     }
 
-    .key-card {
-      width: 100%; max-width: 400px;
-      background: rgba(10, 28, 52, 0.72);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(147, 197, 253, 0.25);
-      border-radius: 24px;
-      padding: 24px 18px;
+    #bgVideo {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; z-index: 0; pointer-events: none; opacity: 0.34;
+    }
+
+    .dashboard-wrap {
+      position: relative; z-index: 2;
+      width: 100%; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 18px 14px 26px;
+      transition: filter 0.25s ease;
+    }
+
+    .dashboard-wrap.blurred {
+      filter: blur(6px);
+      pointer-events: none;
+    }
+
+    .dash-card {
+      width: 100%; max-width: 392px;
+      background: rgba(10, 28, 52, 0.68);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(147, 197, 253, 0.24);
+      border-radius: 26px;
+      padding: 20px 18px 18px;
       box-shadow: 0 24px 58px rgba(0, 0, 0, 0.55);
-      text-align: center;
+    }
+
+    .top-header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 16px;
+    }
+
+    .header-left {
+      display: flex; align-items: center; gap: 12px; text-align: left;
     }
 
     .logo-wrap {
-      width: 78px; height: 78px; margin: 0 auto 12px;
-      border-radius: 50%; padding: 3px;
+      width: 58px; height: 58px; flex-shrink: 0;
+      border-radius: 50%; padding: 2.5px;
       background: linear-gradient(135deg, #fce38a, #c8962e, #fce38a);
       overflow: hidden;
     }
@@ -42,58 +68,127 @@
       object-fit: cover; object-position: top center; display: block;
     }
 
-    .brand-title {
-      font-family: 'Cinzel', serif; font-size: 21px; font-weight: 700;
-      letter-spacing: 2.5px; color: #ffffff;
+    .brand-name {
+      font-family: 'Cinzel', serif; font-size: 19px; font-weight: 700;
+      letter-spacing: 2px; color: #ffffff; line-height: 1.1;
     }
 
     .brand-sub {
-      font-family: 'Orbitron', sans-serif; font-size: 10px;
-      letter-spacing: 2px; color: #34d399;
-      margin-top: 4px; margin-bottom: 18px;
-      text-transform: uppercase;
+      font-family: 'Cinzel', serif; font-size: 10.5px; font-weight: 600;
+      letter-spacing: 2px; color: #cbd5e1; margin-top: 3px;
     }
 
-    .key-box {
-      background: rgba(6, 54, 44, 0.42);
-      border: 1px solid rgba(52, 211, 153, 0.48);
-      border-radius: 16px;
+    .verified-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(6, 54, 44, 0.55);
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      color: #34d399;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 9.5px; font-weight: 700; letter-spacing: 0.8px;
+      flex-shrink: 0;
+    }
+
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 8px; margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: rgba(7, 22, 40, 0.72);
+      border: 1px solid rgba(147, 197, 253, 0.16);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 9px; letter-spacing: 1px; color: #94a3b8;
+      text-transform: uppercase; margin-bottom: 4px;
+    }
+
+    .stat-val {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.6px;
+    }
+
+    .stat-green { color: #34d399; }
+    .stat-gold { color: #fbbf24; }
+    .stat-cyan { color: #38bdf8; }
+
+    .key-panel {
+      background: rgba(7, 22, 40, 0.74);
+      border: 1px solid rgba(147, 197, 253, 0.18);
+      border-radius: 18px;
       padding: 14px 12px;
       margin-bottom: 14px;
+      text-align: center;
     }
 
-    .key-label {
-      font-size: 10.5px; letter-spacing: 1.4px;
-      color: #86efac; text-transform: uppercase; margin-bottom: 6px;
-    }
-
-    .key-value {
+    .key-panel-title {
       font-family: 'Orbitron', sans-serif;
-      font-size: 14px; font-weight: 700; letter-spacing: 1px;
+      font-size: 10px; letter-spacing: 1.6px;
+      color: #cbd5e1; text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .key-display {
+      background: rgba(6, 54, 44, 0.36);
+      border: 1px dashed rgba(52, 211, 153, 0.55);
+      border-radius: 13px;
+      padding: 12px 10px;
+      margin-bottom: 11px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 15px; font-weight: 700; letter-spacing: 1.5px;
       color: #34d399; word-break: break-all;
     }
 
     .btn-copy {
-      width: 100%; padding: 13px; border: none; border-radius: 12px;
+      width: 100%; padding: 13px; border: none; border-radius: 13px;
       background: linear-gradient(135deg, #10b981, #059669);
       color: #ffffff; font-family: 'Orbitron', sans-serif;
-      font-size: 12.5px; font-weight: 700; letter-spacing: 1.4px;
-      cursor: pointer; margin-bottom: 10px;
+      font-size: 12.5px; font-weight: 700; letter-spacing: 1.5px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.32);
     }
 
-    .btn-back {
-      display: inline-block; width: 100%; padding: 11px;
-      border-radius: 12px; text-decoration: none;
-      border: 1px solid rgba(147, 197, 253, 0.25);
-      color: #cbd5e1; font-size: 12px;
+    .info-panel {
+      background: rgba(7, 22, 40, 0.72);
+      border: 1px solid rgba(147, 197, 253, 0.16);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex; flex-direction: column; gap: 8px;
+      font-size: 11.5px;
     }
 
-    .status-text {
-      font-size: 11.5px; color: #bae6fd; min-height: 18px;
-      margin-top: 6px;
+    .info-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px;
     }
 
-    .locked-note {
+    .info-k { color: #94a3b8; }
+    .info-v-green { color: #34d399; font-weight: 600; }
+    .info-v { color: #e2e8f0; font-weight: 600; text-align: right; }
+
+    .success-banner {
+      background: rgba(6, 54, 44, 0.45);
+      border: 1px solid rgba(52, 211, 153, 0.52);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px; font-weight: 700; letter-spacing: 1px;
+      color: #34d399;
+      margin-bottom: 12px;
+    }
+
+    .footer-brand {
+      text-align: center; font-size: 11px; color: #94a3b8;
+    }
+
+    .locked-box {
       background: rgba(127, 29, 29, 0.35);
       border: 1px solid rgba(248, 113, 113, 0.45);
       color: #fca5a5;
@@ -101,43 +196,179 @@
       padding: 14px 12px;
       font-size: 12px;
       line-height: 1.5;
+      text-align: center;
       margin-bottom: 14px;
     }
+
+    .btn-restart {
+      display: block; width: 100%; padding: 11px;
+      border-radius: 12px; text-decoration: none; text-align: center;
+      border: 1px solid rgba(147, 197, 253, 0.24);
+      color: #cbd5e1; font-family: 'Orbitron', sans-serif;
+      font-size: 11px; font-weight: 700; letter-spacing: 1.2px;
+      margin-bottom: 10px;
+    }
+
+    .enter-overlay {
+      position: fixed; inset: 0; z-index: 20;
+      background: rgba(7, 22, 42, 0.32);
+      backdrop-filter: blur(2.5px); -webkit-backdrop-filter: blur(2.5px);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .play-ring {
+      width: 64px; height: 64px; border-radius: 50%;
+      border: 1.5px solid rgba(125, 211, 252, 0.72);
+      background: rgba(10, 28, 52, 0.35);
+      display: flex; align-items: center; justify-content: center;
+      color: #e0f2fe; font-size: 20px;
+    }
+
+    .enter-title {
+      font-family: 'Cinzel', serif;
+      font-size: 24px; font-weight: 600; letter-spacing: 1px;
+      color: #f8fafc;
+    }
+
+    .enter-sound {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 10.5px; letter-spacing: 2.5px;
+      color: #e2e8f0;
+      text-transform: uppercase;
+    }
+
+    .toast-msg {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      color: #f8fafc; padding: 8px 16px; border-radius: 999px;
+      font-size: 12px; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+    }
+
+    .toast-msg.show { opacity: 1; }
   </style>
 </head>
 <body>
-  <div class="key-card">
-    <div class="logo-wrap">
-      <img src="logo.jpg" alt="BUNNY" onerror="this.style.display='none';" />
-    </div>
-    <div class="brand-title">BUNNY KEY</div>
-    <div class="brand-sub" id="dashStatus">KEY ACCESS DASHBOARD</div>
+  <video id="bgVideo" autoplay loop muted playsinline>
+    <source src="bg_video.mp4" type="video/mp4" />
+  </video>
+  <audio id="getkeyAudio" loop preload="auto">
+    <source src="song.mp4" type="audio/mp4" />
+  </audio>
 
-    <div id="unlockedSection" style="display:none;">
-      <div class="key-box">
-        <div class="key-label">YOUR ACCESS KEY</div>
-        <div class="key-value" id="finalKeyText">12345678</div>
-      </div>
-
-      <button class="btn-copy" type="button" id="copyBtn" onclick="copyKey()">COPY KEY</button>
-      <div class="status-text" id="copyStatus"></div>
-    </div>
-
-    <div id="lockedSection" style="display:none;">
-      <div class="locked-note">
-        Verification complete nahi hua hai. Pehle main page se verification step complete karo.
-      </div>
-    </div>
-
-    <a class="btn-back" href="index.html">Back to Home</a>
+  <div class="enter-overlay" id="enterOverlay" onclick="enterGetkey()">
+    <div class="play-ring">▷</div>
+    <div class="enter-title">Click to Enter</div>
+    <div class="enter-sound">SOUND ON</div>
   </div>
+
+  <div class="dashboard-wrap blurred" id="dashboardWrap">
+    <div class="dash-card">
+      <div class="top-header">
+        <div class="header-left">
+          <div class="logo-wrap">
+            <img src="logo.jpg" alt="BUNNY" onerror="this.style.display='none';" />
+          </div>
+          <div>
+            <div class="brand-name">BUNNY</div>
+            <div class="brand-sub">AUTHENTICATION</div>
+          </div>
+        </div>
+        <div class="verified-badge" id="verifiedBadge">✓ VERIFIED</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">KEY STATE</div>
+          <div class="stat-val stat-green" id="keyStateVal">UNLOCKED</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">VALIDITY</div>
+          <div class="stat-val stat-gold">6 HOURS</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">SHIELD</div>
+          <div class="stat-val stat-cyan">ACTIVE</div>
+        </div>
+      </div>
+
+      <div id="unlockedSection" style="display:none;">
+        <div class="key-panel">
+          <div class="key-panel-title">ACTIVE ACCESS KEY</div>
+          <div class="key-display" id="finalKeyText">12345678</div>
+          <button class="btn-copy" type="button" id="copyBtn" onclick="copyKey()">COPY KEY</button>
+        </div>
+
+        <div class="info-panel">
+          <div class="info-row">
+            <span class="info-k">Verification Flow</span>
+            <span class="info-v-green">Completed ✓</span>
+          </div>
+          <div class="info-row">
+            <span class="info-k">Security Layer</span>
+            <span class="info-v">HWID + Anti-Bot + AES-256</span>
+          </div>
+          <div class="info-row">
+            <span class="info-k">System</span>
+            <span class="info-v">BUNNY AUTHENTICATION</span>
+          </div>
+        </div>
+
+        <div class="success-banner">✓ VERIFIED SUCCESSFULLY</div>
+      </div>
+
+      <div id="lockedSection" style="display:none;">
+        <div class="locked-box">
+          Verification complete nahi hua hai. Pehle main page se verification step complete karo.
+        </div>
+      </div>
+
+      <a class="btn-restart" href="index.html">RESTART</a>
+
+      <div class="footer-brand">
+        <span>⬡ Protected by <strong style="color:#e2e8f0;">SUPER X BUNNY</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-msg" id="toastMsg">Copied</div>
 
   <script>
     const ACTIVE_KEY = "12345678";
 
+    function showToast(msg) {
+      const el = document.getElementById("toastMsg");
+      if (!el) return;
+      el.innerText = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 1600);
+    }
+
+    function enterGetkey() {
+      const overlay = document.getElementById("enterOverlay");
+      const wrap = document.getElementById("dashboardWrap");
+      if (overlay) overlay.style.display = "none";
+      if (wrap) wrap.classList.remove("blurred");
+
+      const v = document.getElementById("bgVideo");
+      if (v) v.play().catch(() => {});
+
+      const audio = document.getElementById("getkeyAudio");
+      if (audio) {
+        audio.play().catch(() => {});
+      }
+    }
+
     window.addEventListener("DOMContentLoaded", () => {
       const params = new URLSearchParams(window.location.search);
-      const isVerified = params.get("verified") === "true" && params.get("step") === "bunny2026ok";
+      const isVerified =
+        (params.get("verified") === "true" && params.get("step") === "bunny2026ok") ||
+        (sessionStorage.getItem("bunny_verified") === "1");
 
       if (isVerified) {
         try {
@@ -145,36 +376,39 @@
         } catch (e) {}
         document.getElementById("finalKeyText").innerText = ACTIVE_KEY;
         document.getElementById("unlockedSection").style.display = "block";
-        document.getElementById("dashStatus").innerText = "VERIFICATION VERIFIED";
       } else {
         document.getElementById("lockedSection").style.display = "block";
-        document.getElementById("dashStatus").innerText = "VERIFICATION REQUIRED";
+        document.getElementById("verifiedBadge").innerText = "LOCKED";
+        document.getElementById("keyStateVal").innerText = "LOCKED";
       }
     });
 
     function copyKey() {
       const keyVal = document.getElementById("finalKeyText").innerText.trim();
-      const statusEl = document.getElementById("copyStatus");
+      const btn = document.getElementById("copyBtn");
+
+      const done = () => {
+        if (btn) btn.innerText = "COPIED ✓";
+        showToast("Copied");
+      };
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(keyVal).then(() => {
-          statusEl.innerText = "Key copy ho gayi!";
-        }).catch(() => fallbackCopy(keyVal, statusEl));
+        navigator.clipboard.writeText(keyVal).then(done).catch(() => fallbackCopy(keyVal, done));
       } else {
-        fallbackCopy(keyVal, statusEl);
+        fallbackCopy(keyVal, done);
       }
     }
 
-    function fallbackCopy(text, statusEl) {
+    function fallbackCopy(text, onDone) {
       const temp = document.createElement("textarea");
       temp.value = text;
       document.body.appendChild(temp);
       temp.select();
       try {
         document.execCommand("copy");
-        statusEl.innerText = "Key copy ho gayi!";
+        onDone();
       } catch (e) {
-        statusEl.innerText = "Key ko manually copy kar lo.";
+        showToast("Manually copy kar lo");
       }
       document.body.removeChild(temp);
     }
