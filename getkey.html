@@ -218,18 +218,6 @@
       text-align: center; font-size: 11px; color: #94a3b8;
     }
 
-    .locked-box {
-      background: rgba(127, 29, 29, 0.35);
-      border: 1px solid rgba(248, 113, 113, 0.45);
-      color: #fca5a5;
-      border-radius: 14px;
-      padding: 14px 12px;
-      font-size: 12px;
-      line-height: 1.5;
-      text-align: center;
-      margin-bottom: 14px;
-    }
-
     .enter-overlay {
       position: fixed; inset: 0; z-index: 20;
       background: rgba(7, 22, 42, 0.32);
@@ -307,7 +295,7 @@
         </div>
       </div>
 
-      <div id="unlockedSection" style="display:none;">
+      <div id="unlockedSection">
         <div class="key-panel">
           <div class="key-panel-title">ACTIVE ACCESS KEY</div>
           <div class="key-display" id="finalKeyText">
@@ -320,7 +308,7 @@
         <div class="info-panel">
           <div class="info-row">
             <span class="info-k">Verification Flow</span>
-            <span class="info-v-green">Completed ✓</span>
+            <span class="info-v-green">Direct Access ✓</span>
           </div>
           <div class="info-row">
             <span class="info-k">Security Layer</span>
@@ -332,13 +320,7 @@
           </div>
         </div>
 
-        <div class="success-banner">✓ VERIFIED SUCCESSFULLY</div>
-      </div>
-
-      <div id="lockedSection" style="display:none;">
-        <div class="locked-box">
-          Verification complete nahi hua hai. Pehle main page se verification step complete karo.
-        </div>
+        <div class="success-banner">✓ KEY READY</div>
       </div>
 
       <div class="footer-brand">
@@ -502,23 +484,9 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       startStormRainCanvas();
-      const params = new URLSearchParams(window.location.search);
-      const isVerified =
-        (params.get("verified") === "true" && params.get("step") === "bunny2026ok") ||
-        (sessionStorage.getItem("bunny_verified") === "1");
-
-      if (isVerified) {
-        try {
-          localStorage.setItem("bunny_access_key", ACTIVE_KEY);
-        } catch (e) {}
-
-        document.getElementById("unlockedSection").style.display = "block";
-        startKeyCountdown();
-      } else {
-        document.getElementById("lockedSection").style.display = "block";
-        document.getElementById("verifiedBadge").innerText = "LOCKED";
-        document.getElementById("keyStateVal").innerText = "LOCKED";
-      }
+      try {
+        localStorage.setItem("bunny_access_key", ACTIVE_KEY);
+      } catch (e) {}
     });
 
     function copyKey() {
@@ -549,4 +517,5 @@
     }
   </script>
 </body>
-</html>
+            </html>
+            
