@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BUNNY AUTHENTICATION</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Orbitron:wght@500;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      -webkit-user-select: none; -moz-user-select: none;
+      -ms-user-select: none; user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+      outline: none;
+    }
+
+    html, body {
+      width: 100%; min-height: 100%;
+      overflow-x: hidden; overflow-y: auto;
+      background: radial-gradient(circle at top, #123b63 0%, #09213a 55%, #051221 100%);
+      color: #f8fafc;
+    }
+
+    #bgVideo {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; z-index: 0; pointer-events: none; opacity: 0.34;
+    }
+
+    #rainCanvas {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      z-index: 1; pointer-events: none;
+    }
+
+    .screen {
+      position: relative; z-index: 2;
+      width: 100%; min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 16px 14px 24px;
+      gap: 12px;
+    }
+
+    .views-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(8, 24, 45, 0.72);
+      border: 1px solid rgba(147, 197, 253, 0.22);
+      border-radius: 50px;
+      padding: 6px 14px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px; font-weight: 700; letter-spacing: 1px;
+      color: #e2e8f0;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .views-eye {
+      color: #e2e8f0; font-size: 13px; line-height: 1;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+
+    .auth-card {
+      width: 100%; max-width: 390px;
+      background: rgba(10, 28, 52, 0.58);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(147, 197, 253, 0.24);
+      border-radius: 26px;
+      padding: 24px 18px 18px;
+      box-shadow: 0 24px 58px rgba(0, 0, 0, 0.5);
+      text-align: center;
+    }
+
+    .logo-wrap {
+      width: 82px; height: 82px; margin: 0 auto 14px;
+      border-radius: 50%; padding: 3px;
+      background: linear-gradient(135deg, #fce38a, #c8962e, #fce38a);
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .logo-wrap img {
+      width: 100%; height: 100%; border-radius: 50%;
+      object-fit: cover; object-position: top center;
+      display: block; pointer-events: none;
+    }
+
+    .brand-name {
+      font-family: 'Cinzel', serif; font-size: 23px; font-weight: 700;
+      letter-spacing: 3px; color: #ffffff;
+    }
+
+    .brand-sub {
+      font-family: 'Cinzel', serif; font-size: 12px; font-weight: 600;
+      letter-spacing: 2.6px; color: #e2e8f0;
+      text-transform: uppercase; margin-top: 4px;
+    }
+
+    .brand-tag {
+      font-size: 10px; letter-spacing: 2px; color: #94a3b8;
+      text-transform: uppercase; margin-top: 8px; margin-bottom: 16px;
+    }
+
+    .badges-wrap {
+      display: flex; flex-wrap: wrap; justify-content: center;
+      gap: 8px; margin-bottom: 16px;
+    }
+
+    .sec-badge {
+      background: rgba(7, 22, 40, 0.68);
+      border: 1px solid rgba(147, 197, 253, 0.16);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 9.5px; font-weight: 700; letter-spacing: 0.9px;
+      color: #cbd5e1;
+    }
+
+    .music-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px;
+      background: rgba(7, 22, 40, 0.72);
+      border: 1px solid rgba(147, 197, 253, 0.16);
+      border-radius: 16px;
+      padding: 11px 13px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .music-info { min-width: 0; flex: 1; }
+
+    .music-title {
+      font-size: 12px; font-weight: 600; font-style: normal;
+      color: #f8fafc;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .music-sub {
+      font-size: 9.5px; letter-spacing: 1.2px; color: #cbd5e1;
+      text-transform: uppercase; margin-top: 2px;
+    }
+
+    .music-controls {
+      display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+    }
+
+    .eq-bars {
+      display: flex; align-items: flex-end; gap: 2.5px; height: 16px;
+    }
+
+    .eq-bars span {
+      width: 3px; border-radius: 3px; background: #e2e8f0;
+      height: 5px;
+    }
+
+    .eq-bars.playing span:nth-child(1) { animation: eqW1 0.55s ease-in-out infinite; }
+    .eq-bars.playing span:nth-child(2) { animation: eqW2 0.42s ease-in-out infinite; }
+    .eq-bars.playing span:nth-child(3) { animation: eqW3 0.62s ease-in-out infinite; }
+
+    .eq-bars.paused span {
+      animation: none;
+      height: 4px;
+      opacity: 0.45;
+    }
+
+    @keyframes eqW1 {
+      0%, 100% { height: 4px; }
+      50% { height: 15px; }
+    }
+    @keyframes eqW2 {
+      0%, 100% { height: 6px; }
+      50% { height: 16px; }
+    }
+    @keyframes eqW3 {
+      0%, 100% { height: 4px; }
+      50% { height: 13px; }
+    }
+
+    .music-btn {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: rgba(15, 38, 68, 0.85);
+      border: 1px solid rgba(147, 197, 253, 0.25);
+      color: #f8fafc; font-size: 11px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+    }
+
+    .claim-box {
+      background: rgba(7, 22, 40, 0.65);
+      border: 1px solid rgba(147, 197, 253, 0.15);
+      border-radius: 18px;
+      padding: 12px;
+    }
+
+    .btn-claim {
+      width: 100%; padding: 14px; border: none; border-radius: 13px;
+      background: linear-gradient(135deg, #10b981, #059669); color: #ffffff;
+      font-family: 'Orbitron', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 1.5px;
+      cursor: pointer; box-shadow: 0 10px 24px rgba(16, 185, 129, 0.35);
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    }
+
+    .btn-claim:disabled {
+      opacity: 0.85;
+      cursor: wait;
+    }
+
+    .claim-spinner {
+      width: 15px; height: 15px;
+      border: 2.2px solid rgba(255, 255, 255, 0.32);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      display: none;
+      animation: claimSpin 0.75s linear infinite;
+    }
+
+    .btn-claim.loading .claim-spinner {
+      display: inline-block;
+    }
+
+    @keyframes claimSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    .claim-hint {
+      margin-top: 8px; font-size: 11px; font-style: normal; color: #94a3b8;
+    }
+
+    .clearance-wrap {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .grant-msg-box {
+      background: rgba(6, 54, 44, 0.38);
+      border: 1px solid rgba(52, 211, 153, 0.38);
+      border-radius: 14px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      color: #34d399;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .clearance-card {
+      background: rgba(6, 54, 44, 0.48);
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      border-radius: 16px;
+      padding: 14px 12px;
+      text-align: center;
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.18);
+    }
+
+    .clearance-title {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      color: #34d399;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .clearance-check {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid #34d399;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      line-height: 1;
+    }
+
+    .clearance-sub {
+      margin-top: 6px;
+      font-size: 11px;
+      color: #86efac;
+      letter-spacing: 0.4px;
+    }
+
+    .bottom-bar {
+      margin-top: 14px; padding-top: 12px;
+      border-top: 1px solid rgba(147, 197, 253, 0.14);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; color: #94a3b8;
+    }
+
+    .shield-label {
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+
+    .enter-overlay {
+      position: fixed; inset: 0; z-index: 20;
+      background: rgba(7, 22, 42, 0.28);
+      backdrop-filter: blur(2.5px); -webkit-backdrop-filter: blur(2.5px);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .play-ring {
+      width: 64px; height: 64px; border-radius: 50%;
+      border: 1.5px solid rgba(125, 211, 252, 0.72);
+      background: rgba(10, 28, 52, 0.35);
+      display: flex; align-items: center; justify-content: center;
+      color: #e0f2fe; font-size: 20px;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.22);
+    }
+
+    .enter-title {
+      font-family: 'Cinzel', serif;
+      font-size: 24px; font-weight: 600; letter-spacing: 1px;
+      color: #f8fafc;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+    }
+
+    .enter-sound {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 10.5px; letter-spacing: 2.5px;
+      color: #e2e8f0;
+      text-transform: uppercase;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+    }
+  </style>
+</head>
+<body oncontextmenu="return false;" oncopy="return false;" oncut="return false;" onselectstart="return false;">
+  <video id="bgVideo" autoplay loop muted playsinline>
+    <source src="bg_video.mp4" type="video/mp4" />
+  </video>
+  <audio id="bgAudio" loop preload="auto">
+    <source src="song.mp4" type="audio/mp4" />
+  </audio>
+  <canvas id="rainCanvas"></canvas>
+
+  <div class="enter-overlay" id="enterOverlay" onclick="enterSite()">
+    <div class="play-ring">▷</div>
+    <div class="enter-title">Click to Enter</div>
+    <div class="enter-sound">SOUND ON</div>
+  </div>
+
+  <div class="screen">
+    <div class="views-pill">
+      <span class="views-eye" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+      </span>
+      <span id="viewsCount">1,262</span>
+      <span>VIEWS</span>
+    </div>
+
+    <div class="auth-card">
+      <div class="logo-wrap">
+        <img id="mainLogo" src="logo.jpg" alt="BUNNY" onerror="this.style.display='none';" />
+      </div>
+      <div class="brand-name">BUNNY</div>
+      <div class="brand-sub">AUTHENTICATION</div>
+      <div class="brand-tag">SECURE KEY ACCESS &amp; VERIFICATION</div>
+
+      <div class="badges-wrap">
+        <span class="sec-badge">HWID LOCK</span>
+        <span class="sec-badge">ANTI-BOT</span>
+        <span class="sec-badge">AES-256</span>
+        <span class="sec-badge">ZERO-TRUST</span>
+        <span class="sec-badge">FAST EDGE</span>
+      </div>
+
+      <div class="music-bar">
+        <div class="music-info">
+          <div class="music-title">Demon Slayer – Ultrafunk Re...</div>
+          <div class="music-sub" id="trackSub">PLAYING BACKGROUND THEME</div>
+        </div>
+        <div class="music-controls">
+          <div class="eq-bars paused" id="eqBars">
+            <span></span><span></span><span></span>
+          </div>
+          <button class="music-btn" type="button" id="musicToggleBtn" onclick="toggleMusic()">❚❚</button>
+        </div>
+      </div>
+
+      <div class="claim-box">
+        <div id="claimActionArea">
+          <button class="btn-claim" type="button" id="claimBtn" onclick="claimAndRedirect()">
+            <span class="claim-spinner"></span>
+            <span id="claimBtnText">CLAIM KEY NOW</span>
+          </button>
+          <div class="claim-hint">Tap to verify &amp; unlock key</div>
+        </div>
+
+        <div class="clearance-wrap" id="clearanceArea">
+          <div class="grant-msg-box">
+            <span>&gt;</span>
+            <span>Access granted! Unlocking key link...</span>
+          </div>
+          <div class="clearance-card">
+            <div class="clearance-title">
+              <span class="clearance-check">✓</span>
+              <span>CLEARANCE GRANTED</span>
+            </div>
+            <div class="clearance-sub">Redirecting to destination...</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-bar">
+        <span class="shield-label">
+          <span>⬡</span>
+          <span>Protected by <strong style="color:#e2e8f0;">SUPER X BUNNY</strong></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const VPLINK_URL = "https://vplink.in/ZF4n";
+    const ACCESS_KEY = "Kurama-abjaox";
+    let claimTriggered = false;
+
+    function updateMusicUI(isPlaying) {
+      const btn = document.getElementById("musicToggleBtn");
+      const eq = document.getElementById("eqBars");
+      const sub = document.getElementById("trackSub");
+      if (isPlaying) {
+        btn.innerText = "❚❚";
+        eq.classList.remove("paused");
+        eq.classList.add("playing");
+        sub.innerText = "PLAYING BACKGROUND THEME";
+      } else {
+        btn.innerText = "▶";
+        eq.classList.remove("playing");
+        eq.classList.add("paused");
+        sub.innerText = "PAUSED BACKGROUND THEME";
+      }
+    }
+
+    function toggleMusic() {
+      const audio = document.getElementById("bgAudio");
+      if (!audio) return;
+      if (audio.paused) {
+        audio.play().then(() => updateMusicUI(true)).catch(() => updateMusicUI(false));
+      } else {
+        audio.pause();
+        updateMusicUI(false);
+      }
+    }
+
+    function enterSite() {
+      const overlay = document.getElementById("enterOverlay");
+      if (overlay) overlay.style.display = "none";
+
+      const v = document.getElementById("bgVideo");
+      if (v) v.play().catch(() => {});
+
+      const a = document.getElementById("bgAudio");
+      if (a) {
+        a.play().then(() => updateMusicUI(true)).catch(() => updateMusicUI(false));
+      }
+    }
+
+    function claimAndRedirect() {
+      if (claimTriggered) return;
+      claimTriggered = true;
+
+      const btn = document.getElementById("claimBtn");
+      const btnText = document.getElementById("claimBtnText");
+      let firstTime = false;
+      try {
+        firstTime = localStorage.getItem("bunny_first_claim_done") !== "1";
+        localStorage.setItem("bunny_access_key", ACCESS_KEY);
+      } catch (e) {}
+
+      const a = document.getElementById("bgAudio");
+      if (a && a.paused) {
+        a.play().then(() => updateMusicUI(true)).catch(() => {});
+      }
+
+      const proceed = () => {
+        try {
+          localStorage.setItem("bunny_first_claim_done", "1");
+        } catch (e) {}
+        document.getElementById("claimActionArea").style.display = "none";
+        document.getElementById("clearanceArea").style.display = "flex";
+        setTimeout(() => {
+          window.location.href = VPLINK_URL;
+        }, 650);
+      };
+
+      if (firstTime) {
+        if (btn) {
+          btn.disabled = true;
+          btn.classList.add("loading");
+        }
+        if (btnText) btnText.innerText = "LOADING...";
+        setTimeout(proceed, 3500);
+      } else {
+        proceed();
+      }
+    }
+
+    function startStormRainCanvas() {
+      const cvs = document.getElementById("rainCanvas");
+      if (!cvs || !cvs.getContext) return;
+      const c = cvs.getContext("2d");
+      let w = 0, h = 0;
+      const drops = [], ripples = [];
+      let flashAlpha = 0;
+      let bolt = null;
+      let nextBoltTime = 1800;
+
+      function resize() {
+        w = cvs.width = window.innerWidth || 360;
+        h = cvs.height = window.innerHeight || 640;
+      }
+      window.addEventListener("resize", resize);
+      resize();
+
+      function makeDrop() {
+        return {
+          x: Math.random() * (w + 140) - 70,
+          y: -15 - Math.random() * h,
+          len: 12 + Math.random() * 14,
+          vx: -1.3,
+          speed: 5.5 + Math.random() * 3.5,
+          hitY: h * (0.2 + Math.random() * 0.76),
+          alpha: 0.18 + Math.random() * 0.18
+        };
+      }
+      for (let i = 0; i < 45; i++) {
+        const d = makeDrop();
+        d.y = Math.random() * h;
+        drops.push(d);
+      }
+
+      function spawnBolt() {
+        const startX = w * (0.18 + Math.random() * 0.64);
+        let curX = startX;
+        let curY = 0;
+        const pts = [{ x: curX, y: curY }];
+        const segments = 7 + Math.floor(Math.random() * 4);
+        for (let i = 1; i <= segments; i++) {
+          curX += (Math.random() - 0.5) * 56;
+          curY = (h * 0.55 / segments) * i + Math.random() * 14;
+          pts.push({ x: curX, y: curY });
+        }
+        bolt = { pts, life: 1.0 };
+        flashAlpha = 0.24 + Math.random() * 0.12;
+      }
+
+      let lastTs = performance.now();
+      function frame(ts) {
+        const dt = Math.min(50, ts - lastTs);
+        lastTs = ts;
+        nextBoltTime -= dt;
+        if (nextBoltTime <= 0) {
+          spawnBolt();
+          nextBoltTime = 3400 + Math.random() * 3800;
+        }
+
+        c.clearRect(0, 0, w, h);
+
+        if (flashAlpha > 0) {
+          c.fillStyle = `rgba(186, 230, 253, ${flashAlpha})`;
+          c.fillRect(0, 0, w, h);
+          flashAlpha = Math.max(0, flashAlpha - 0.022);
+        }
+
+        if (bolt && bolt.life > 0) {
+          c.save();
+          c.beginPath();
+          c.moveTo(bolt.pts[0].x, bolt.pts[0].y);
+          for (let i = 1; i < bolt.pts.length; i++) {
+            c.lineTo(bolt.pts[i].x, bolt.pts[i].y);
+          }
+          c.strokeStyle = `rgba(224, 242, 254, ${bolt.life})`;
+          c.shadowColor = "rgba(56, 189, 248, 0.95)";
+          c.shadowBlur = 16;
+          c.lineWidth = 2.2;
+          c.stroke();
+          c.restore();
+          bolt.life -= 0.08;
+          if (bolt.life <= 0) bolt = null;
+        }
+
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const rp = ripples[i];
+          c.save();
+          c.beginPath();
+          c.ellipse(rp.x, rp.y, rp.r, rp.r * 0.45, 0, 0, Math.PI * 2);
+          c.strokeStyle = `rgba(186, 230, 253, ${rp.alpha})`;
+          c.lineWidth = 1.2;
+          c.stroke();
+          c.restore();
+          rp.r += 0.95;
+          rp.alpha -= 0.016;
+          if (rp.alpha <= 0 || rp.r >= rp.maxR) ripples.splice(i, 1);
+        }
+
+        c.lineWidth = 1.25;
+        for (let i = 0; i < drops.length; i++) {
+          const d = drops[i];
+          c.strokeStyle = `rgba(186, 230, 253, ${d.alpha})`;
+          c.beginPath();
+          c.moveTo(d.x, d.y);
+          c.lineTo(d.x + d.vx * 2.2, d.y + d.len);
+          c.stroke();
+          d.x += d.vx;
+          d.y += d.speed;
+          if (d.y >= d.hitY) {
+            if (ripples.length < 32) {
+              ripples.push({ x: d.x, y: d.hitY, r: 2, maxR: 26, alpha: 0.5 });
+            }
+            drops[i] = makeDrop();
+          }
+        }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("viewsCount").innerText = "1,262";
+      startStormRainCanvas();
+      const v = document.getElementById("bgVideo");
+      if (v) v.play().catch(() => {});
+    });
+  </script>
+</body>
+  </html>
